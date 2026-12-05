@@ -38,7 +38,7 @@ Explanation: There exists a loop as last node is connected back to the first nod
 **Language:** Java  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-05T09:04:32.887Z  
+**Submitted:** 2026-12-05T09:08:35.532Z  
 
 ```java
 /* Linked List Node Structure
@@ -53,20 +53,40 @@ class Node {
 }
 */
 
+// class Solution {
+//     public boolean detectLoop(Node head) {
+//         // code here
+//         HashSet<Node> s = new HashSet<Node>();
+        
+//         while(head != null) {
+            
+//             if(s.contains(head)) {
+//                 return true;
+//             }
+            
+//             s.add(head);
+            
+//             head = head.next;
+//         }
+        
+//         return false;
+//     }
+// }
+
 class Solution {
     public boolean detectLoop(Node head) {
-        // code here
-        HashSet<Node> s = new HashSet<Node>();
         
-        while(head != null) {
+        Node slow = head;
+        Node fast = head;
+        
+        while(fast != null && fast.next != null) {
             
-            if(s.contains(head)) {
+            slow = slow.next;
+            fast = fast.next.next;
+            
+            if(slow == fast) {
                 return true;
             }
-            
-            s.add(head);
-            
-            head = head.next;
         }
         
         return false;
