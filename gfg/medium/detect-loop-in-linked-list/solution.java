@@ -10,20 +10,40 @@ class Node {
 }
 */
 
+// class Solution {
+//     public boolean detectLoop(Node head) {
+//         // code here
+//         HashSet<Node> s = new HashSet<Node>();
+        
+//         while(head != null) {
+            
+//             if(s.contains(head)) {
+//                 return true;
+//             }
+            
+//             s.add(head);
+            
+//             head = head.next;
+//         }
+        
+//         return false;
+//     }
+// }
+
 class Solution {
     public boolean detectLoop(Node head) {
-        // code here
-        HashSet<Node> s = new HashSet<Node>();
         
-        while(head != null) {
+        Node slow = head;
+        Node fast = head;
+        
+        while(fast != null && fast.next != null) {
             
-            if(s.contains(head)) {
+            slow = slow.next;
+            fast = fast.next.next;
+            
+            if(slow == fast) {
                 return true;
             }
-            
-            s.add(head);
-            
-            head = head.next;
         }
         
         return false;
